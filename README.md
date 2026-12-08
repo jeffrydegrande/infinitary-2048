@@ -2,6 +2,8 @@
 
 A 2048 game as a side panel for Infinitary: slide the tiles, merge equal numbers, and reach 2048.
 
+![The 2048 panel docked in Infinitary in the light theme: its header with the title, the score and best score with the New game button, and a finished board in the original colors](docs/screenshot.png)
+
 ## Play
 
 It plays like the original game, with clicks added:
