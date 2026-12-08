@@ -1,21 +1,22 @@
 .g2048 {
-  /* The board keeps the warm colors of the classic game in both themes, as asked; the rest of the panel uses the app's tokens. */
-  --g2048-board: #a8927a;
-  --g2048-empty: #c9b7a2;
-  --g2048-ink-dark: #6b5f55;
-  --g2048-ink-light: #fffaf3;
-  --g2048-t2: #f3e9dc;
-  --g2048-t4: #efdcbf;
-  --g2048-t8: #f4a76b;
-  --g2048-t16: #f28c56;
-  --g2048-t32: #ec6f4e;
-  --g2048-t64: #e2523a;
-  --g2048-t128: #f0d27c;
-  --g2048-t256: #ebc760;
-  --g2048-t512: #e8bd47;
-  --g2048-t1024: #e4b235;
-  --g2048-t2048: #dea41f;
-  --g2048-beyond: #3d3830;
+  /* The board keeps the original 2048's tile and board colors in both themes, as asked;
+     they come from 2048 by Gabriele Cirulli, MIT License (see LICENSE). The rest of the panel uses the app's tokens. */
+  --g2048-board: #bbada0;
+  --g2048-empty: rgba(238, 228, 218, 0.35);
+  --g2048-ink-dark: #776e65;
+  --g2048-ink-light: #f9f6f2;
+  --g2048-t2: #eee4da;
+  --g2048-t4: #ede0c8;
+  --g2048-t8: #f2b179;
+  --g2048-t16: #f59563;
+  --g2048-t32: #f67c5f;
+  --g2048-t64: #f65e3b;
+  --g2048-t128: #edcf72;
+  --g2048-t256: #edcc61;
+  --g2048-t512: #edc850;
+  --g2048-t1024: #edc53f;
+  --g2048-t2048: #edc22e;
+  --g2048-beyond: #3c3a32;
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -56,7 +57,6 @@
   outline: none;
   touch-action: none;
   user-select: none;
-  cursor: pointer;
 }
 
 .g2048-board:focus-visible { box-shadow: var(--focus-ring); }
@@ -87,11 +87,11 @@
 .g2048-cell[data-level="4"] { background: var(--g2048-t16); }
 .g2048-cell[data-level="5"] { background: var(--g2048-t32); }
 .g2048-cell[data-level="6"] { background: var(--g2048-t64); }
-.g2048-cell[data-level="7"] { background: var(--g2048-t128); }
-.g2048-cell[data-level="8"] { background: var(--g2048-t256); }
-.g2048-cell[data-level="9"] { background: var(--g2048-t512); }
-.g2048-cell[data-level="10"] { background: var(--g2048-t1024); }
-.g2048-cell[data-level="11"] { background: var(--g2048-t2048); }
+.g2048-cell[data-level="7"] { background: var(--g2048-t128); box-shadow: 0 0 17px 6px rgba(243, 215, 116, 0.2381), inset 0 0 0 1px rgba(255, 255, 255, 0.14286); }
+.g2048-cell[data-level="8"] { background: var(--g2048-t256); box-shadow: 0 0 17px 6px rgba(243, 215, 116, 0.31746), inset 0 0 0 1px rgba(255, 255, 255, 0.19048); }
+.g2048-cell[data-level="9"] { background: var(--g2048-t512); box-shadow: 0 0 17px 6px rgba(243, 215, 116, 0.39683), inset 0 0 0 1px rgba(255, 255, 255, 0.2381); }
+.g2048-cell[data-level="10"] { background: var(--g2048-t1024); box-shadow: 0 0 17px 6px rgba(243, 215, 116, 0.47619), inset 0 0 0 1px rgba(255, 255, 255, 0.28571); }
+.g2048-cell[data-level="11"] { background: var(--g2048-t2048); box-shadow: 0 0 17px 6px rgba(243, 215, 116, 0.55556), inset 0 0 0 1px rgba(255, 255, 255, 0.33333); }
 .g2048-cell[data-level="12"] { background: var(--g2048-beyond); }
 
 .g2048-board[data-over] .g2048-cell { opacity: 0.5; }

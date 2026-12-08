@@ -20,21 +20,13 @@ const KEYS: Record<string, Direction> = {
   l: "right",
 };
 
-/** How far a press must travel, in pixels, to count as a swipe. */
-const SWIPE = 24;
+/** How far a touch must travel, in pixels, to count as a swipe: the original game's 10. */
+const SWIPE = 10;
 
 const EMPTY: number[] = new Array<number>(SIZE * SIZE).fill(0);
 
 function levelOf(value: number): number {
   return value === 0 ? 0 : Math.min(12, Math.round(Math.log2(value)));
-}
-
-/** A click moves the tiles toward the side of the board it lands nearest: the board's diagonals split it into four. */
-function sideOf(box: DOMRect, x: number, y: number): Direction {
-  const dx = (x - (box.left + box.width / 2)) / box.width;
-  const dy = (y - (box.top + box.height / 2)) / box.height;
-  if (Math.abs(dx) > Math.abs(dy)) return dx > 0 ? "right" : "left";
-  return dy > 0 ? "down" : "up";
 }
 
 function grouped(value: number): string {
@@ -136,16 +128,25 @@ export default function Panel({ store, asks, rail }: PanelProps) {
     rail.summarize(parts.length > 0 ? parts : null);
   }, [rail, score, best]);
 
+  // As in the original game: the arrow keys, H J K L and W A S D move, and R starts over.
+  // Heard anywhere in the panel, so the keys work from the New game button too.
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.metaKey || event.ctrlKey || event.altKey) return;
-    const direction = KEYS[event.key.length === 1 ? event.key.toLowerCase() : event.key];
+    if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+    const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+    if (key === "r") {
+      event.preventDefault();
+      restart();
+      return;
+    }
+    const direction = KEYS[key];
     if (!direction) return;
     event.preventDefault();
     move(direction);
   };
 
+  // As in the original game, a swipe moves on a touch screen (or with a pen); a mouse click only focuses the board.
   const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
-    if (event.button !== 0) return;
+    if (event.pointerType === "mouse" || event.button !== 0) return;
     press.current = { id: event.pointerId, x: event.clientX, y: event.clientY };
     try {
       event.currentTarget.setPointerCapture(event.pointerId);
@@ -154,17 +155,13 @@ export default function Panel({ store, asks, rail }: PanelProps) {
     }
   };
 
-  // A swipe moves the way it travelled; a press that barely travels is a click toward a side.
   const onPointerUp = (event: PointerEvent<HTMLDivElement>) => {
     const start = press.current;
     press.current = null;
     if (!start || start.id !== event.pointerId) return;
     const dx = event.clientX - start.x;
     const dy = event.clientY - start.y;
-    if (Math.max(Math.abs(dx), Math.abs(dy)) < SWIPE) {
-      move(sideOf(event.currentTarget.getBoundingClientRect(), start.x, start.y));
-      return;
-    }
+    if (Math.max(Math.abs(dx), Math.abs(dy)) <= SWIPE) return;
     if (Math.abs(dx) > Math.abs(dy)) move(dx > 0 ? "right" : "left");
     else move(dy > 0 ? "down" : "up");
   };
@@ -176,10 +173,10 @@ export default function Panel({ store, asks, rail }: PanelProps) {
     ? "No moves left."
     : won
       ? `${GOAL} reached. Play on for a higher tile.`
-      : "Arrow keys, a swipe, or a click near a side.";
+      : "Arrow keys or H J K L to move. R starts over.";
 
   return (
-    <div className="g2048">
+    <div className="g2048" onKeyDown={onKeyDown}>
       <style>{styles}</style>
       <div className="g2048-head">
         <div className="g2048-stat">
@@ -205,8 +202,7 @@ export default function Panel({ store, asks, rail }: PanelProps) {
         tabIndex={0}
         role="application"
         aria-roledescription="game board"
-        aria-label="2048 board. Use the arrow keys to slide the tiles."
-        onKeyDown={onKeyDown}
+        aria-label="2048 board. Use the arrow keys or H J K L to slide the tiles, and R to start over."
         onPointerDown={onPointerDown}
         onPointerUp={onPointerUp}
         onPointerCancel={() => {

@@ -4,9 +4,10 @@ A 2048 game as a side panel for Infinitary: slide the tiles, merge equal numbers
 
 ## Play
 
-- **Keys:** click the board (or move focus to it), then use the arrow keys. `W` `A` `S` `D` and `H` `J` `K` `L` work too.
-- **Swipe:** drag across the board with a finger, a pen or the mouse.
-- **Click:** click near a side of the board to move the tiles toward that side.
+It plays like the original game:
+
+- **Keys:** click the board (or move focus into the panel), then use the arrow keys, the vim keys `H` `J` `K` `L`, or `W` `A` `S` `D`. `R` starts a new game.
+- **Swipe:** on a touch screen, swipe across the board.
 - **New game** starts over. The current game and your best score are kept, so they survive a restart.
 
 When the panel is folded, its header shows the score and the best score.
@@ -28,7 +29,11 @@ The panel reads none of the app's data and reaches no outside service. It keeps 
 | `manifest.json` | The panel's title, where it docks, and its version |
 | `panel.tsx` | The panel: board, score, keys, swipes and clicks |
 | `game.ts` | The rules of 2048, free of React |
-| `board.css` | The board's layout and its warm tile colors |
+| `board.css` | The board's layout and the original 2048 tile and board colors |
+
+## Credits
+
+2048 is a game by Gabriele Cirulli ([gabrielecirulli/2048](https://github.com/gabrielecirulli/2048)). The tile and board colors in `board.css` come from it, used under its MIT License; its notice is in [LICENSE](LICENSE).
 
 ## License
 
