@@ -4,10 +4,11 @@ A 2048 game as a side panel for Infinitary: slide the tiles, merge equal numbers
 
 ## Play
 
-It plays like the original game:
+It plays like the original game, with clicks added:
 
 - **Keys:** click the board (or move focus into the panel), then use the arrow keys, the vim keys `H` `J` `K` `L`, or `W` `A` `S` `D`. `R` starts a new game.
-- **Swipe:** on a touch screen, swipe across the board.
+- **Swipe:** swipe across the board on a touch screen, or drag across it with the mouse.
+- **Click:** click or tap near a side of the board to move the tiles toward that side.
 - **New game** starts over. The current game and your best score are kept, so they survive a restart.
 
 When the panel is folded, its header shows the score and the best score.

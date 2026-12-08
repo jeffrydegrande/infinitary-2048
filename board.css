@@ -57,6 +57,7 @@
   outline: none;
   touch-action: none;
   user-select: none;
+  cursor: pointer;
 }
 
 .g2048-board:focus-visible { box-shadow: var(--focus-ring); }
