@@ -1,0 +1,14 @@
+{
+  "api": 2,
+  "name": "Jeffry Degrande",
+  "title": "2048",
+  "version": "0.1.0",
+  "placement": {
+    "x": "right",
+    "y": "bottom"
+  },
+  "order": 50,
+  "presence": {
+    "always": true
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "infinitary-2048",
+  "version": "0.1.0",
+  "description": "A 2048 game as an Infinitary panel: arrow keys, swipes or clicks, with the score and best score kept.",
+  "license": "MIT",
+  "author": "Jeffry Degrande",
+  "repository": "github:jeffrydegrande/infinitary-2048",
+  "files": [
+    "manifest.json",
+    "panel.tsx",
+    "game.ts",
+    "board.css",
+    "README.md",
+    "LICENSE"
+  ]
+}
